@@ -44,3 +44,12 @@ Tasarım tabanlı araştırma. Program üç kısa turda geliştirilir. Her turda
 - Ölçütler şu an örnektir. Maarif programına göre yeniden yazılacak.
 - Gemini kullanılırsa plan metni Google'a gönderilir. Gerçek öğrenci planı için etik kurul izni gerekir.
 - Yapay zekâ kullanımı: Kod, rubrik ve örnek veri yazmada Claude ve Gemini'dan yararlanıldı, kod çalıştırılıp metinler gözden geçirildi.
+
+## Modüller
+- **Analiz Modülü** karışık dosya formatlarını okuyabilme (word, exel vs)
+- **Plan Okuma Modülü** generator ve yield (RAM2i zorlamamak için parça parça vermek)
+- **Hata Ayıklama Modülü** rubrik hatasını kalıtım kullanarak value error ile düzeltmek
+
+
+## Polymorphısm
+- **Ana Sınıf** içindeki puanla metodunun içindeki kural tabanlı, gemini ve yerel motor var
