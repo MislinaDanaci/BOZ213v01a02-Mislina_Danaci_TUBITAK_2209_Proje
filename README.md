@@ -20,9 +20,9 @@ Programın verdiği puana ne kadar güvenebiliriz? Bunu, aynı planları öğret
 ## Nasıl çalışır?
 
 1. Plan eklenir (dosya, zip veya yapıştırma).
-2. Program planı bölümlerine ayırır. (ana başlıkları ve kalıpları regex ile tanıma ve parçalara böler böylece rubrikteki her ölçüt ilgili olan bölümü inceler)
+2. Program planı bölümlerine ayırır. Başlıkları regex ve anahtar sözcüklerle tanır; kural tabanlı motor her ölçütte ilgili bölümlere bakar.
 3. Plan üç yolla puanlanır: kurallarla, Gemini ile ve kendi bilgisayarımızda çalışan açık kaynaklı bir modelle (bu model henüz denenmedi).
-4. Aynı plan üç kez puanlanır. Sonuç değişiyorsa, puanlar birbirinden ayrışıyorsa veya bir ölçütte uzmanla uyum düşükse plan öğretim elemanına yönlendirilir. (prototipte simülasyon uzman puanları var)
+4. Sonucu değişebilen modeller aynı planı üç kez puanlar. Puanlar dalgalanıyorsa, ayrışıyorsa veya bir ölçütte uzmanla uyum düşükse plan öğretim elemanına yönlendirilir. (Prototipte uzman puanları simülasyondur.)
 
 ## Şu an neler var?
 
@@ -46,10 +46,12 @@ Tasarım tabanlı araştırma. Program üç kısa turda geliştirilir. Her turda
 - Yapay zekâ kullanımı: Kod, rubrik ve örnek veri yazmada Claude ve Gemini'dan yararlanıldı, kod çalıştırılıp metinler gözden geçirildi.
 
 ## Modüller
-- **Analiz Modülü** karışık dosya formatlarını okuyabilme (word, exel vs)
-- **Plan Okuma Modülü** generator ve yield (RAM'i zorlamamak için parça parça vermek)
-- **Hata Ayıklama Modülü** rubrik hatasını kalıtım kullanarak value error ile düzeltmek
+- **Plan Okuma:** TXT, MD, PDF, DOCX ve zip dosyalarını okur. Klasördeki dosyaları bir generator (yield) ile sırayla verir.
+- **Analiz:** Planı bölümlerine ayırır.
+- **Motorlar:** Planı puanlar.
+- **İstatistik:** Uyumu (ICC, kappa) hesaplar.
+- **Rapor:** HTML ve CSV çıktısı üretir.
+- **Hata Yönetimi:** ValueError'dan türeyen RubrikHatasi ile rubrik hatalarını bildirir.
 
-
-## Polymorphısm
-- **Ana Sınıf** içindeki puanla metodunun içindeki kural tabanlı, gemini ve yerel motor var
+## Polymorphism
+Motor ana sınıfı ortak puanla metodunu tanımlar. Kural tabanlı, Gemini ve yerel model sınıfları bu metodu kendine göre yeniden yazar. Program hangi motorla çalıştığını bilmeden aynı metodu çağırır.
