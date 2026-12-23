@@ -47,7 +47,7 @@ Tasarım tabanlı araştırma. Program üç kısa turda geliştirilir. Her turda
 
 ## Modüller
 - **Analiz Modülü** karışık dosya formatlarını okuyabilme (word, exel vs)
-- **Plan Okuma Modülü** generator ve yield (RAM2i zorlamamak için parça parça vermek)
+- **Plan Okuma Modülü** generator ve yield (RAM'i zorlamamak için parça parça vermek)
 - **Hata Ayıklama Modülü** rubrik hatasını kalıtım kullanarak value error ile düzeltmek
 
 
