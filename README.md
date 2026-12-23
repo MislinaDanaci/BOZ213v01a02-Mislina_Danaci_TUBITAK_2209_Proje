@@ -1,11 +1,11 @@
 # Mislina_Danaci_TUBITAK_Proje
 [![Proje Videosu](https://img.youtube.com/vi/RPFZHS27wiw/hqdefault.jpg)](https://www.youtube.com/watch?v=RPFZHS27wiw)
 
-# Ders Planı Asistanı
+# Ders Planlarını Maarif Modele Göre İnceleyen Yardımcı Program
 
 Ders planlarını Maarif Modeli'ne göre inceleyen ve otomatik puana ne kadar güvenilebileceğini ölçen bir Python prototipi.
 
-> **Durum: prototip.** Örnek (uydurma) verilerle çalışır. Gerçek öğrenci planı kullanılmamıştır.
+> **Durum: prototip.** Örnek (sentetik) verilerle çalışır. Gerçek öğrenci planı kullanılmamıştır.
 
 ## Amaç
 
@@ -20,9 +20,9 @@ Programın verdiği puana ne kadar güvenebiliriz? Bunu, aynı planları öğret
 ## Nasıl çalışır?
 
 1. Plan eklenir (dosya, zip veya yapıştırma).
-2. Program planı bölümlerine ayırır.
+2. Program planı bölümlerine ayırır. (ana başlıkları ve kalıpları regex ile tanıma ve parçalara böler böylece rubrikteki her ölçüt ilgili olan bölümü inceler)
 3. Plan üç yolla puanlanır: kurallarla, Gemini ile ve kendi bilgisayarımızda çalışan açık kaynaklı bir modelle (bu model henüz denenmedi).
-4. Aynı plan üç kez puanlanır. Sonuç değişiyorsa, puanlar birbirinden ayrışıyorsa veya bir ölçütte uzmanla uyum düşükse plan öğretim elemanına yönlendirilir.
+4. Aynı plan üç kez puanlanır. Sonuç değişiyorsa, puanlar birbirinden ayrışıyorsa veya bir ölçütte uzmanla uyum düşükse plan öğretim elemanına yönlendirilir. (prototipte simülasyon uzman puanları var)
 
 ## Şu an neler var?
 
